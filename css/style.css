@@ -1,4 +1,5 @@
 body {
+<<<<<<< HEAD
     background-color: #f5f5f5;
     color: #000000;
     width: 100%;
@@ -250,4 +251,337 @@ hr {
     height: 2px;
     background-color: #000000;
     width: 100%;
+=======
+  background-color: #fbe9e2;
+  font-family: Arial, sans-serif;
+}
+
+/* naptar */
+
+.doboz {
+  background-color: #d3d3d3;
+  border: 1px solid #222;
+}
+
+.mezo {
+  background-color: #d3d3d3;
+  border: 1px solid #222;
+
+}
+
+.nyil {
+  font-size: 20px;
+}
+
+.naptar {
+  background-color: #d3d3d3;
+  margin-bottom: 0;
+}
+
+.naptar td {
+  background-color: #d3d3d3;
+  border: 1px solid #222;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+
+.igen{
+    margin: right;
+}
+
+.img{
+    border-radius: 10px;
+}
+
+.oldal {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  background-color: #fceae6;
+  padding: 20px;
+}
+
+.oldal {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  background-color: #fceae6;
+  padding: 20px;
+}
+
+.sor {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.balkep{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.balkep img{
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+
+.naptar td {
+    cursor: pointer;
+    text-align: center;
+}
+
+
+.naptar td.aktiv {
+    background-color: #0d6efd !important;
+    color: #ffffff !important;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+
+/* rolunk */
+
+.rolunk{
+  width: 220px;
+  margin: auto;
+  text-align: center;
+  font-size: large;
+}
+
+.hattertortenet{
+  width: 320px;
+  margin: auto;
+  background-color: #d6d6d6;
+  border: 1px solid #888;
+  text-align: center;
+  font-size: large;
+}
+
+.rolunk {
+    width: 220px;
+    margin: 0 auto 28px auto;
+    padding: 8px 12px;
+    background-color: #d6d6d6;
+    border: 1px solid #777;
+    text-align: center;
+}
+
+.rolunk-sor {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 28px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.szemely-kartya {
+    flex: 0 0 220px;
+    text-align: center;
+}
+
+.szemely-kartya img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border: 1px solid #777;
+    display: block;
+}
+
+.felirat {
+    height: 22px;
+    background-color: #d6d6d6;
+    border: 1px solid #777;
+    border-top: none;
+}
+
+.hattertortenet {
+    flex: 1;
+    background-color: #d6d6d6;
+    border: 1px solid #777;
+    padding: 20px;
+    margin-top: 28px;
+    min-height: 190px;
+}
+
+.dolgozok{
+  width: 220px;
+  margin: auto;
+  background-color: #d6d6d6;
+  border: 1px solid #888;
+  text-align: center;
+  font-size: large;
+}
+
+.dolgozokblokk {
+    max-width: 1000px;
+    margin: 56px auto 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+.dolgozok {
+  width: 220px;
+  margin: auto;
+  text-align: center;
+  font-size: large;
+}
+
+.dolgozok-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px 56px;
+}
+
+.dolgozokep img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid #777;
+    display: block;
+}
+
+.dolgozonev {
+    height: 22px;
+    background-color: #d6d6d6;
+    border: 1px solid #777;
+    border-top: none;
+    text-align: center;
+}
+
+/* orokbefogadva */
+
+.orokbefogadvacim{
+   width: 220px;
+    margin: 0 auto 28px auto;
+    padding: 8px 12px;
+    background-color: #d6d6d6;
+    border: 1px solid #777;
+    text-align: center;
+}
+
+.orokbefogadvablokk {
+    max-width: 1050px;
+}
+
+.orokbefogadvablokk .allatkep img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 1px solid #444;
+    display: block;
+}
+
+.orokbefogadvablokk .allatnev {
+    height: 18px;
+    background-color: #d6d6d6;
+    margin-top: 8px;
+    border: none;
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+}
+
+.site-footer {
+  background-color: #056b38;
+  color: #111111;
+  padding: 28px 36px;
+}
+
+.footer-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.footer-col {
+  flex: 1;
+}
+
+.footer-label {
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.contact-row a {
+  color: #111111;
+  text-decoration: none;
+}
+
+.contact-icon {
+  width: 24px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.contact-divider {
+  width: 1.5px;
+  height: 24px;
+  background-color: #111111;
+}
+
+.footer-quote {
+  text-align: center;
+  font-style: italic;
+  font-size: 16px;
+}
+
+.footer-quote blockquote {
+  margin: 0 0 4px 0;
+}
+
+.quote-author {
+  margin: 0;
+}
+
+.footer-newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 320px;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.newsletter-input {
+  width: 100%;
+  height: 30px;
+  background-color: #d9d9d9;
+  border: 1px solid #111111;
+  padding: 4px 8px;
+}
+
+.newsletter-btn {
+  background-color: #7c5827;
+  color: #111111;
+  border: 1px solid #111111;
+  padding: 3px 10px;
+  font-size: 14px;
+  cursor: pointer;
+>>>>>>> 081c39516a80e241b3ad5b46bb9e3874fff07beb
 }
