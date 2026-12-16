@@ -16,7 +16,7 @@
         <script>includeHtml('header')</script>
     </header>
 
-    <main>
+    <main class>
         <div class="kedvenc-atadas">
             <div class="kedvenc-image">
                 <div class="upload-bar">
@@ -26,7 +26,7 @@
 
             <div class="adatok">
                 <div class="form-field">
-                    <input type="text" class="form-control recolor" placeholder="Kis Kedvenced neve">
+                    <input type="text" class="form-control recolor" id="nev" placeholder="Kis Kedvenced neve">
                 </div>
 
                 <div class="kettes-sor">
@@ -45,21 +45,21 @@
                 </div>
 
                 <div class="kettes-sor">
-                    <select class="form-control recolor">
-                        <option selected>Állat neme</option>
+                    <select class="form-control recolor" id="nem">
+                        <option value="" selected disabled>Állat neme</option>
                         <option value="male">Hím</option>
                         <option value="female">Nőstény</option>
                     </select>
 
-                    <input type="text" class="form-control recolor" placeholder="Kis Kedvenced kora">
+                    <input type="text" class="form-control recolor" id="kora" placeholder="Kis Kedvenced kora">
                 </div>
 
                 <div class="form-field">
-                    <input type="radio" id="fieldRadio1" class="radio" name="fieldRadioGroup">
+                    <input type="radio" id="fieldRadio1" class="radio" name="fieldRadioGroup" value="nincs_beoltva">
                     <label for="fieldRadio1">Nincs Beoltva</label>
                 </div>
                 <div class="form-field">
-                    <input type="radio" id="fieldRadio2" class="radio" name="fieldRadioGroup">
+                    <input type="radio" id="fieldRadio2" class="radio" name="fieldRadioGroup" value="beoltva">
                     <label for="fieldRadio2">Beoltva</label>
                 </div>
 
@@ -72,7 +72,7 @@
                 </div>
 
                 <div class="form-field gomb-sor">
-                    <button type="submit" class="atadas-gomb">Átadás a FurEver Homeba</button>
+                    <button type="submit" class="atadas-gomb" id="atadasGomb">Átadás a FurEver Homeba</button>
                 </div>
             </div>
         </div>
@@ -83,7 +83,6 @@
     </footer>
 
     <script>
-
         const fajtak = {
             kutya: [
                 "Keverék",
@@ -123,29 +122,56 @@
         };
 
         document.addEventListener("DOMContentLoaded", () => {
-            const fajSelect = document.getElementById("fajSelect");
-            const fajtaSelect = document.getElementById("fajtaSelect");
+            const fajSelectEl = document.querySelector("#fajSelect");
+            const fajtaSelectEl = document.querySelector("#fajtaSelect");
+            const nemEl = document.querySelector("#nem");
+            const koraEl = document.querySelector("#kora");
+            const neveEl = document.querySelector("#nev");
+            const leirasEl = document.querySelector("#leiras");
+            const atadasCimEl = document.querySelector("#atadas-cim");
+            const atadasGomb = document.querySelector("#atadasGomb");
 
+            if (fajSelectEl && fajtaSelectEl) {
+                fajSelectEl.addEventListener("change", () => {
+                    const valasztottFaj = fajSelectEl.value;
 
-            if (!fajSelect || !fajtaSelect) return;
+                    fajtaSelectEl.innerHTML = '<option value="" selected disabled>Állat fajta</option>';
 
-            fajSelect.addEventListener("change", () => {
-                const valasztottFaj = fajSelect.value;
+                    const lista = fajtak[valasztottFaj];
+                    if (!lista) return;
 
-                fajtaSelect.innerHTML = '<option value="" selected disabled>Állat fajta</option>';
-
-                const lista = fajtak[valasztottFaj];
-                if (!lista) return;
-
-                lista.forEach((fajtaNev) => {
-                    const option = document.createElement("option");
-                    option.value = fajtaNev.toLowerCase().replace(/\s+/g, "-");
-                    option.textContent = fajtaNev;
-                    fajtaSelect.appendChild(option);
+                    lista.forEach((fajtaNev) => {
+                        const option = document.createElement("option");
+                        option.value = fajtaNev.toLowerCase().replace(/\s+/g, "-");
+                        option.textContent = fajtaNev;
+                        fajtaSelectEl.appendChild(option);
+                    });
                 });
-            });
-        });
+            }
 
+            if (atadasGomb) {
+                atadasGomb.addEventListener("click", (e) => {
+                    e.preventDefault();
+
+                    const fajSelect = fajSelectEl ? fajSelectEl.value.trim() : "";
+                    const fajtaSelect = fajtaSelectEl ? fajtaSelectEl.value.trim() : "";
+                    const leiras = leirasEl ? leirasEl.value.trim() : "";
+                    const atadasCim = atadasCimEl ? atadasCimEl.value.trim() : "";
+                    const kora = koraEl ? koraEl.value.trim() : "";
+                    const neve = neveEl ? neveEl.value.trim() : "";
+                    const nem = nemEl ? nemEl.value.trim() : "";
+
+                    if (!fajSelect || !fajtaSelect || !leiras || !atadasCim || !kora || !neve || !nem) {
+                        alert("kitöltetlen mezők");
+                        return;
+                    }
+
+                    else {
+                        alert("Sikeres átadás! A megadott időpontra küldünk önnek egy szállító járműt!");
+                    }
+                });
+            }
+        });
     </script>
 </body>
 
