@@ -11,7 +11,7 @@
 
 <body>
 
-    <div class="sor">
+    <div class="sor d-flex flex-row justify-content-center align-items-center min-vh-100">
 
         <div class="kepsav">
             <div class="balkep">
@@ -163,6 +163,9 @@
                         <li><a class="dropdown-item" href="#" onclick="valasztFaj('macska')">Macska</a></li>
                         <li><a class="dropdown-item" href="#" onclick="valasztFaj('horcsog')">Hörcsög</a></li>
                     </ul>
+                    <div class="mt-2 p-2 border rounded bg-light">
+                        <strong>Végösszeg:</strong> <span id="vegosszeg"></span> Ft
+                    </div>
                 </div>
 
                 <div class="dropdown-center ms-auto">
@@ -172,6 +175,9 @@
                     </button>
                     <ul class="dropdown-menu" id="allatlista">
                         <li><a class="dropdown-item" href="#">Előbb válassz állatfajt!</a></li>
+                    </ul>
+                    <ul>
+                        <button type="button" class="btn btn-success gap-3 mt-3">időpont foglalása</button>
                     </ul>
                 </div>
 

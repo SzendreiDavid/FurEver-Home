@@ -1,3 +1,8 @@
+// footer
+fetch("footer.html")
+  .then(r => r.text())
+  .then(html => document.getElementById("footer").innerHTML = html);
+
 function includeHtml(name) {
     fetch(`./${name}.html`)
         .then(response => response.text())
@@ -79,3 +84,6 @@ datumInput.addEventListener('change', function() {
         }
     });
 });
+
+document.getElementById("vegosszeg").innerText =
+    Math.floor(Math.random() * (2800 - 1500 + 1)) + 1500;
