@@ -1,0 +1,253 @@
+body {
+    background-color: #f5f5f5;
+    color: #000000;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    align-items: stretch;
+    background-color: #41976f;
+    width: 87%;
+    margin: 0 auto;
+    border: 1.5px solid #000000;
+    box-sizing: border-box;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 28%;
+    padding: 14px 12px;
+    border-right: 1.5px solid #000000;
+    box-sizing: border-box;
+}
+
+.logo {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border: 1.5px solid #000000;
+    background-color: #ffffff;
+}
+
+.FurEver {
+    font-size: 21px;
+    color: #a96d38;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    -webkit-text-stroke: 1.5px #000000;
+}
+
+.Home {
+    font-size: 21px;
+    color: #B9A89A;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    -webkit-text-stroke: 1.5px #000000;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    flex: 1;
+    gap: 10px;
+    padding: 16px 20px;
+    box-sizing: border-box;
+}
+
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 30px;
+    text-decoration: none;
+    color: #000000;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    border: 1.5px solid #000000;
+    background: linear-gradient(23deg, #BD906B 10%, #784C1E 90%);
+    margin: auto;
+}
+
+@media (max-width: 950px) {
+    .header {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    .header-left {
+        flex-direction: column;
+        width: 100%;
+        gap: 6px;
+        border-right: none;
+        border-bottom: 1.5px solid #000000;
+    }
+
+    .header-right {
+        justify-content: center;
+    }
+}
+
+.sponsor-list {
+    width: 100%;
+    height: 80px;
+    margin-top: 20px;
+    background-color: #d5cfb9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sponsor-logo {
+    height: 60px;
+    width: 260px;
+    margin-left: 30px;
+    margin-right: 30px;
+    background-color: #ffffff;
+    align-items: center;
+    justify-content: center;
+    object-fit: cover;
+}
+
+@media (max-width: 990px) {
+    .sponsor-list {
+        width: 100%;
+        justify-content: center;
+        gap: 24px;
+        padding: 0 12px;
+    }
+
+    .sponsor-logo {
+        width: 140px;
+        max-width: 100%;
+        margin: 0;
+        flex: 0 1 auto;
+    }
+}
+
+.index-info {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 16px;
+    text-align: center;
+}
+
+.bevezetoszoveg {
+    background-color: #e6dfd1;
+    padding: 16px 20px;
+    font-size: 14px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #000000;
+    margin: 24px 0;
+}
+
+.alcim {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.alszoveg {
+    background-color: #e6dfd1;
+}
+
+.index-img {
+    width: 110px;
+    height: 110px;
+    background-color: #ffffff;
+    margin-bottom: 12px;
+}
+
+
+.index-link {
+    color: #df910a;
+    text-decoration: none;
+}
+
+.kedvenc-atadas {
+    min-height: 550px;
+    width: 87%;
+    margin: 45px auto;
+    padding: 20px;
+    display: flex;
+    gap: 25px;
+}
+
+.kedvenc-image {
+    background-color: #e6dfd1;
+    height: 500px;
+    width: 48%;
+    border: 2.5px solid #000000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 8px;
+}
+
+.adatok {
+    width: 52%;
+}
+
+.form-field {
+    margin-bottom: 24px;
+}
+
+.kettes-sor {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.recolor {
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2.5px solid #000000;
+}
+
+.gomb-sor {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.atadas-gomb {
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    padding: 6px 14px;
+}
+
+@media (max-width: 850px) {
+    .kedvenc-atadas {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    .kedvenc-image,
+    .adatok,
+    .cim-field {
+        width: 100%;
+    }
+
+    .kettes-sor {
+        flex-direction: column;
+    }
+
+    .recolor {
+        width: 100%;
+    }
+}
+
+.divider {
+    height: 2px;
+    background-color: #000000;
+    width: 100%;
+}

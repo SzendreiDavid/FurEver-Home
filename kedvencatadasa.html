@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Kedvenc Átadása</title>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <script src="js/index.js"></script>
+
+    <header>
+        <script>includeHtml('header')</script>
+    </header>
+
+    <main>
+        <div class="kedvenc-atadas">
+            <div class="kedvenc-image">
+                <div class="upload-bar">
+                    <input type="file" id="petPhoto">
+                </div>
+            </div>
+
+            <div class="adatok">
+                <div class="form-field">
+                    <input type="text" class="form-control recolor" placeholder="Kis Kedvenced neve">
+                </div>
+
+                <div class="kettes-sor">
+                    <select id="fajSelect" class="form-control recolor">
+                        <option value="" selected disabled>Állat faj</option>
+                        <option value="kutya">Kutya</option>
+                        <option value="macska">Macska</option>
+                        <option value="horcsog">Hörcsög</option>
+                        <option value="nyul">Nyúl</option>
+                        <option value="papagaj">Papagáj</option>
+                    </select>
+
+                    <select id="fajtaSelect" class="form-control recolor">
+                        <option value="" selected disabled>Állat fajta</option>
+                    </select>
+                </div>
+
+                <div class="kettes-sor">
+                    <select class="form-control recolor">
+                        <option selected>Állat neme</option>
+                        <option value="male">Hím</option>
+                        <option value="female">Nőstény</option>
+                    </select>
+
+                    <input type="text" class="form-control recolor" placeholder="Kis Kedvenced kora">
+                </div>
+
+                <div class="form-field">
+                    <input type="radio" id="fieldRadio1" class="radio" name="fieldRadioGroup">
+                    <label for="fieldRadio1">Nincs Beoltva</label>
+                </div>
+                <div class="form-field">
+                    <input type="radio" id="fieldRadio2" class="radio" name="fieldRadioGroup">
+                    <label for="fieldRadio2">Beoltva</label>
+                </div>
+
+                <div class="form-field">
+                    <textarea class="form-control recolor" id="leiras" placeholder="Leírás"></textarea>
+                </div>
+
+                <div class="form-field">
+                    <input type="text" class="form-control recolor" id="atadas-cim" placeholder="Átadási cím + Időpont">
+                </div>
+
+                <div class="form-field gomb-sor">
+                    <button type="submit" class="atadas-gomb">Átadás a FurEver Homeba</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto">
+        <script>includeHtml('footer')</script>
+    </footer>
+
+    <script>
+
+        const fajtak = {
+            kutya: [
+                "Keverék",
+                "Labrador retriever",
+                "Német juhászkutya",
+                "Tacskó",
+                "Magyar vizsla",
+                "Francia bulldog",
+                "Egyéb"
+            ],
+            macska: [
+                "Házimacska",
+                "Brit rövidszőrű",
+                "Perzsa",
+                "Maine coon",
+                "Bengáli",
+                "Egyéb"
+            ],
+            horcsog: [
+                "Szíriai (arany) hörcsög",
+                "Dzsungáriai törpehörcsög",
+                "Roborovszki törpehörcsög",
+                "Egyéb"
+            ],
+            nyul: [
+                "Törpenyúl",
+                "Házi nyúl",
+                "Kosorrú nyúl",
+                "Egyéb"
+            ],
+            papagaj: [
+                "Hullámos papagáj",
+                "Nimfapapagáj",
+                "Kecskepapagáj",
+                "Egyéb"
+            ]
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const fajSelect = document.getElementById("fajSelect");
+            const fajtaSelect = document.getElementById("fajtaSelect");
+
+
+            if (!fajSelect || !fajtaSelect) return;
+
+            fajSelect.addEventListener("change", () => {
+                const valasztottFaj = fajSelect.value;
+
+                fajtaSelect.innerHTML = '<option value="" selected disabled>Állat fajta</option>';
+
+                const lista = fajtak[valasztottFaj];
+                if (!lista) return;
+
+                lista.forEach((fajtaNev) => {
+                    const option = document.createElement("option");
+                    option.value = fajtaNev.toLowerCase().replace(/\s+/g, "-");
+                    option.textContent = fajtaNev;
+                    fajtaSelect.appendChild(option);
+                });
+            });
+        });
+
+    </script>
+</body>
+
+</html>
