@@ -454,7 +454,7 @@ width: 100%;
     text-align: center;
 }
 
-/* orokbefogadva */
+
 
 .orokbefogadvacim{
    width: 220px;
@@ -487,98 +487,87 @@ width: 100%;
     text-align: center;
 }
 
-.site-footer {
-  background-color: #056b38;
+/* footer */
+
+.footer {
+  background-color: #0b663a;
   color: #111111;
-  padding: 28px 36px;
-}
-
-.footer-container {
-  max-width: 1320px;
-  margin: 0 auto;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  align-items: center;
+  padding: 35px 8%;
+  font-family: Arial, sans-serif;
+  flex-wrap: wrap;
+  gap: 24px;
 }
 
-.footer-col {
-  flex: 1;
-}
-
-.footer-label {
+.footer-title {
   font-size: 13px;
-  margin-bottom: 12px;
-  display: block;
+  margin: 0 0 12px 0;
 }
+
 
 .contact-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-  font-size: 20px;
-}
-
-.contact-row a {
-  color: #111111;
-  text-decoration: none;
+  margin-bottom: 12px;
 }
 
 .contact-icon {
-  width: 24px;
-  text-align: center;
+  width: 28px;
+  font-size: 20px;
   font-weight: bold;
+  text-align: center;
+  padding-right: 10px;
+  border-right: 1.5px solid #111111;
 }
 
-.contact-divider {
-  width: 1.5px;
-  height: 24px;
-  background-color: #111111;
+.contact-text {
+  padding-left: 12px;
+  font-size: 18px;
+}
+
+/* Középső idézet */
+.footer-center {
+  text-align: center;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .footer-quote {
-  text-align: center;
-  font-style: italic;
-  font-size: 16px;
+  margin: 0 0 6px 0;
 }
 
-.footer-quote blockquote {
-  margin: 0 0 4px 0;
-}
-
-.quote-author {
+.footer-author {
   margin: 0;
 }
 
-.footer-newsletter {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 320px;
-}
 
 .newsletter-form {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  width: 100%;
+  gap: 8px;
 }
 
 .newsletter-input {
-  width: 100%;
-  height: 30px;
+  width: 210px;
+  height: 22px;
   background-color: #d9d9d9;
-  border: 1px solid #111111;
-  padding: 4px 8px;
+  border: 1px solid #333333;
+  padding: 2px 6px;
 }
 
 .newsletter-btn {
-  background-color: #7c5827;
+  background-color: #8c6239;
   color: #111111;
-  border: 1px solid #111111;
+  border: 1px solid #222222;
   padding: 3px 10px;
-  font-size: 14px;
+  font-size: 12px;
   cursor: pointer;
+}
+
+.newsletter-btn:hover {
+  background-color: #75502d;
 }
