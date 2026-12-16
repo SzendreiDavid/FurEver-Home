@@ -1,16 +1,10 @@
 function includeHtml(name) {
-
-fetch(`./${name}.html`)
-
-.then(response => response.text())
-
-.then(html => document.querySelector(name).innerHTML = html);
+    fetch(`./${name}.html`)
+        .then(response => response.text())
+        .then(html => document.querySelector(name).innerHTML = html);
 }
 
-
-
 function valasztFaj(faj) {
-    
     if (faj == "kutya") {
         document.getElementById("fajgomb").innerText = "Kutya";
         document.getElementById("allatlista").innerHTML = `
@@ -49,3 +43,39 @@ function valasztAllat(nev) {
     document.getElementById("allatgomb").innerText = nev;
 }
 
+
+
+const cellak = document.querySelectorAll('.naptar td');
+const datumInput = document.querySelector('input[type="date"]');
+
+let aktualisDatum = new Date(2026, 9, 1);
+
+cellak.forEach(cella => {
+    const ev = aktualisDatum.getFullYear();
+    const honap = String(aktualisDatum.getMonth() + 1).padStart(2, '0');
+    const nap = String(aktualisDatum.getDate()).padStart(2, '0');
+
+    cella.dataset.datum = `${ev}-${honap}-${nap}`;
+    cella.innerText = aktualisDatum.getDate();
+
+
+    cella.addEventListener('click', function() {
+        cellak.forEach(c => c.classList.remove('aktiv'));
+        this.classList.add('aktiv');
+        datumInput.value = this.dataset.datum;
+    });
+
+    aktualisDatum.setDate(aktualisDatum.getDate() + 1);
+});
+
+
+datumInput.addEventListener('change', function() {
+    const kivalasztottDatum = this.value;
+
+    cellak.forEach(c => {
+        c.classList.remove('aktiv');
+        if (c.dataset.datum === kivalasztottDatum) {
+            c.classList.add('aktiv');
+        }
+    });
+});
